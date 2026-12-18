@@ -1,11 +1,27 @@
-<div align="center">
+# 漢字クイズ
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+出会った漢字を登録して、読みをクイズで練習するWebアプリです（留学生向け・個人プロジェクト）。
 
-  <h1>Built with AI Studio</h2>
+## 機能
+- 漢字カードの登録・一覧・編集・削除（削除の前に確認）
+- クイズ（漢字を見て読みを入力→正解・不正解、今日の正答率）
+- 級（N5〜N1）での絞り込み、間違えた漢字だけの「苦手モード」
+- 入力チェック（漢字は1〜4文字の漢字のみ、読みはひらがなのみ、意味は30文字まで）
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## データの保存
+ブラウザの localStorage に保存します。別の端末では見えません。ブラウザのデータを削除すると消えます。
+名前や住所などの個人情報は保存しません。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 動かし方
+```
+npm install
+npm run dev      # 開発
+npm run build    # dist に出力
+```
 
-</div>
+## 公開（Cloudflare）
+GitHubにpushし、Cloudflare の Workers & Pages で「Import a repository」。
+Build command: `npm run build` ／ Deploy command: `npx wrangler deploy` ／ Worker名: `kanji-quiz`（wrangler.jsonc の name と同じ）
+
+## 使っているもの
+React 18 / Vite 5 / Cloudflare Workers（静的ファイルの配信のみ）
